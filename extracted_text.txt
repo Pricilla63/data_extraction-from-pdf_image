@@ -1,0 +1,457 @@
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_1.png ---
+Functional Specification: Risk Management System
+(RMS)
+
+Document Information
+e Version: 2.0
+e Date: August 18, 2025
+e Project: Mortgage Loan Portfolio Management System (MLPMS)
+
+e Module: Risk Management
+1. Introduction
+
+1.1 Purpose
+
+The Risk Management System (RMS) delivers a comprehensive risk management engine for mortgage
+portfolios, supporting credit, interest rate, prepayment, concentration, and operational risk through
+advanced modeling, real-time analytics, stress testing, and regulatory compliance reporting aligned with
+
+Basel II] and CECL standards.
+
+1.2 Scope
+
+This specification encompasses:
+
+e Credit Risk: PD, LGD, EL modeling with CECL compliance
+
+e Interest Rate Risk: Duration, convexity, NII/EVE sensitivity analysis
+
+e Prepayment Risk: CPR/SMM modeling with S-curve analytics
+
+e Concentration Risk: Geographic, vintage, and counterparty concentration monitoring
+e Operational Risk: Title, collateral, and curative process risk assessment
+
+e Stress Testing: Scenario analysis and regulatory stress testing capabilities
+
+1.3 Regulatory Framework
+
+Designed to comply with:
+
+e Basel III: Capital adequacy and risk-weighted assets calculation
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_2.png ---
+CECL: Current Expected Credit Loss methodology
+Dodd-Frank: Stress testing and capital planning requirements
+OCC Guidelines: Interest rate risk management for community banks
+
+FHFA Requirements: Enterprise risk management for GSE activities
+
+2. Functional Modules
+
+2.1 Credit Risk Management Module
+
+2.1.1 Probability of Default (PD) Modeling
+
+RMS-CR-001: Multi-Model PD Framework
+
+Model Types: Logistic regression, machine learning (Random Forest, XGBoost), survival analysis
+
+Input Variables: Credit scores, DTI ratios, LTV ratios, employment history, payment history,
+
+macroeconomic factors
+Segmentation: By loan product, vintage, geography, and borrower characteristics
+Recalibration: Quarterly model performance review and annual recalibration
+
+Validation: Independent model validation with backtesting and benchmarking
+
+Model Performance Standards:
+
+Discrimination: AUC > 0.70 for all segments
+Calibration: Hosmer-Lemeshow p-value > 0.05
+Stability: PSI < 0.25 for production scorecards
+
+Accuracy: + 10% variance from realized default rates
+
+RMS-CR-002: Forward-Looking PD Adjustments
+
+Macroeconomic Integration: Unemployment rates, GDP growth, housing price indices
+Scenario Analysis: Base, adverse, and severely adverse economic scenarios
+Life-of-Loan PD: Term structure modeling for CECL compliance
+
+Qualitative Overlays: Management adjustments for model limitations
+
+2.1.2 Loss Given Default (LGD) Modeling
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_3.png ---
+RMS-CR-003: Collateral-Based LGD Framework
+
+Collateral Type Base LGD Seasoning Adjustment Geographic Adjustment Recovery Timeline
+Primary Residence 25% -2% per year after year 2 +5% by MSA 18-24 months
+Investment Property 35% -1% per year after year 2 +8% by MSA 24-36 months
+Vacant Land 55% No adjustment +15% by region 36-48 months
+Commercial Property 40% -3% per year after year 3 +10% by market 24-30 months
+
+RMS-CR-004: Dynamic LGD Adjustments
+
+e Current Market Values: Automated Valuation Models (AVM) integration
+e Property Condition: Inspection reports and maintenance history
+e Legal Environment: Foreclosure timeline and costs by state
+
+e Workout Success: Loan modification and short sale recovery rates
+
+2.1.3 Expected Loss (EL) Calculation and Reporting
+
+RMS-CR-005: CECL-Compliant EL Framework
+
+e Lifetime Expected Loss: EL = PD x LGD x EAD for each period
+
+e Discount Rate: Risk-free rate plus credit risk premium
+
+e Prepayment Integration: Adjust EAD for expected prepayments
+e Reserve Calculation: Day-1 CECL reserve and quarterly updates
+
+RMS-CR-006: EL Analytics and Reporting
+
+e Segment Analysis: EL by loan product, vintage, geography, and risk rating
+e Contribution Analysis: Drivers of EL changes period-over-period
+e Stress Testing: EL under adverse economic scenarios
+
+e Peer Benchmarking: EL rates compared to industry standards
+
+2.2 Interest Rate Risk Management Module
+
+2.2.1 Asset-Liability Management (ALM)
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_4.png ---
+RMS-IR-001: Interest Rate Sensitivity Analysis
+
+Shock Scenario
+
++100 bps Parallel
+
+NII Impact (1 Year)
+
+Track vs. 20%
+
+EVE Impact
+
+Track vs. 25%
+
+Duration Gap
+
+Calculate by bucket
+
+Key Rate Duration
+
+2Y, SY, 10Y, 30Y
+
+threshold threshold
++200 bps Parallel Stress test scenario Regulatory capital Update monthly Include caps/floors
+impact
+-100 bps Parallel Track vs. 20% Track vs. 25% Consider floors Negative rate impact
+threshold threshold
+Steepener (+200/- Curve risk Basis risk evaluation Maturity mismatch Option-adjusted
+100) assessment
+Flattener (- Reinvestment risk Convexity impact Prepayment Behavioral
+100/+200) sensitivity assumptions
+
+RMS-IR-002: Prepayment Modeling Integration
+
+e §-Curve Modeling: Interest rate sensitivity by loan cohort
+e Burnout Analysis: Refinance incentive decay over time
+e Seasonality Factors: Monthly prepayment pattern adjustments
+
+e Media and Market Effects: Refinance campaign and market condition impacts
+
+2.2.2 Duration and Convexity Analytics
+
+RMS-IR-003: Option-Adjusted Duration Calculation
+
+Effective Duration: Price sensitivity including embedded options
+
+Key Rate Duration: Sensitivity to specific yield curve points
+
+e Convexity Measurement: Second-order price sensitivity
+
+Negative Convexity: Mortgage-specific convexity patterns
+
+RMS-IR-004: Cash Flow Projections
+
+e Monte Carlo Simulation: 1,000+ interest rate scenarios
+e Path-Dependent Modeling: Prepayment burnout and media effects
+
+e Cash Flow Timing: Monthly cash flow projections by scenario
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_5.png ---
+e Reinvestment Assumptions: New business and reinvestment rates
+
+2.3 Prepayment Risk Management Module
+
+2.3.1 Prepayment Speed Modeling
+
+RMS-PR-001: Conditional Prepayment Rate (CPR) Model
+
+Rate Environment CPR Base Speed Seasoning Ramp Burnout Factor Seasonal Multiplier
+Refinance Incentive > 100bps 15-25% 100% by month 36 0.8-1.0 factor 1.1x (Spring/Summer)
+Refinance Incentive 50-100bps 8-15% 100% by month 30 0.9-1.0 factor 1.0x (Baseline)
+Refinance Incentive < 50bps 3-8% 100% by month 24 1.0 factor 0.9x (Fall/Winter)
+Refinance Penalty 1-4% 100% by month 12 1.0 factor Seasonal effects muted
+
+RMS-PR-002: Single Monthly Mortality (SMM) Analytics
+
+Monthly Conversion: SMM = 1 - (1 - CPR)*(1/12)
+
+Cohort Analysis: SMM by origination vintage and loan characteristics
+
+e Turnover Differentiation: Home sale vs. refinance prepayments
+
+Geographic Analysis: Regional prepayment pattern variations
+
+2.3.2 Prepayment Attribution and Forecasting
+
+RMS-PR-003: Prepayment Driver Analysis
+
+e Interest Rate Sensitivity: Refinance incentive elasticity by cohort
+
+e Housing Market Factors: Home price appreciation and sales activity
+e Credit Quality Impact: FICO score and LTV effects on prepayment
+
+e Loan Characteristics: Product type, servicer, and originator effects
+
+RMS-PR-004: Prepayment Forecasting Models
+
+e Vector Autoregression (VAR): Multi-variable time series forecasting
+e Machine Learning: Gradient boosting and neural network models
+
+e Scenario Generation: Base, bull, and bear market prepayment forecasts
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_6.png ---
+e Model Validation: Out-of-sample testing and forecast accuracy metrics
+
+2.4 Concentration Risk Management Module
+
+2.4.1 Geographic Concentration Analysis
+
+RMS-CO-001: Geographic Risk Metrics
+
+Geographic Level Concentration Limit Current Exposure Diversification Index Stress Impact
+
+State 15% of portfolio Monitor vs. limit Herfindahl-Hirschman State-specific shocks
+MSA 5% of portfolio Top 10 MSAs tracked Geographic dispersion Local economic stress
+County 2% of portfolio High-risk counties Rural vs. urban Natural disaster impact
+ZIP Code 0.5% of portfolio Outlier identification Neighborhood effects Local market corrections
+
+RMS-CO-002: Property Type and Product Concentration
+
+e Product Mix Analysis: Conventional, FHA, VA, USDA concentration
+e Property Type Limits: Single-family, condo, manufactured housing
+e Loan Purpose: Purchase, refinance, cash-out refinance concentration
+
+e Occupancy Type: Owner-occupied, investment, second home limits
+
+2.4.2 Vintage and Credit Quality Concentration
+
+RMS-CO-003: Origination Vintage Analysis
+
+e Vintage Performance: Delinquency and loss rates by origination year
+e Seasoning Analysis: Performance curves by loan age
+
+e Credit Migration: Movement between risk grades over time
+
+e Concentration Limits: Maximum exposure by origination vintage
+
+RMS-CO-004: Credit Quality Segmentation
+
+e FICO Score Bands: Distribution and concentration monitoring
+e LTV Ranges: Original and current LTV concentration analysis
+
+e DTI Buckets: Income qualification concentration tracking
+
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_7.png ---
+e Combined Risk Factors: Multi-dimensional risk concentration analysis
+
+2.5 Operational Risk Management Module
+
+2.5.1 Title and Curative Risk Assessment
+
+RMS-OR-001: Title Risk Quantification
+
+Title Risk Category Frequency Rate Average Loss Severity Expected Annual Mitigation Strategy
+Loss
+
+Missing 2.5% of 15,000 per 3,750 per $10M Automated tracking
+
+Assignments portfolio occurrence systems
+
+Unreleased Liens 1.8% of 8,000 per occurrence 1,440 per $10M Lien release monitoring
+portfolio
+
+Survey Exceptions 0.5% of 25,000 per 1,250 per $10M Enhanced title review
+portfolio occurrence
+
+Fraud/Forgery 0.1% of 150,000 per 1,500 per $10M Document authentication
+portfolio occurrence
+
+RMS-OR-002: Curative Process Risk Analytics
+
+e Resolution Time Tracking: Average time to cure by exception type
+
+e Cost Analysis: Direct and indirect costs of curative activities
+
+e Success Rates: Percentage of exceptions successfully resolved
+
+e Vendor Performance: Third-party service provider scorecards
+
+2.5.2 Servicing and Compliance Risk
+
+RMS-OR-003: Servicing Risk Metrics
+
+e Payment Processing Errors: Frequency and financial impact
+
+e Escrow Account Management: Shortages and overages analysis
+
+e Force-Placed Insurance: Costs and borrower impact assessment
+
+e Default Management: Loss mitigation effectiveness and costs
+
+RMS-OR-004: Compliance Risk Monitoring
+
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_8.png ---
+e Regulatory Violations: Frequency, severity, and remediation costs
+e Fair Lending: Statistical analysis for disparate impact
+e Privacy Breaches: Data security incident tracking and costs
+
+e Audit Findings: Internal and external audit issue resolution
+
+2.6 Stress Testing and Scenario Analysis Module
+
+2.6.1 Regulatory Stress Testing
+
+RMS-ST-001: DFAST/CCAR Stress Testing Framework
+
+e Supervisory Scenarios: Federal Reserve baseline, adverse, severely adverse
+e Loss Projections: 9-quarter loss forecasts by loan segment
+
+e Pre-Provision Net Revenue: Net interest income and fee income projections
+e Capital Planning: Stress capital buffer and capital action restrictions
+
+RMS-ST-002: CECL Stress Testing
+
+e Economic Scenario Integration: Multiple scenarios for CECL calculation
+e Loss Content Sensitivity: EL changes under stress scenarios
+e Reserve Adequacy: Stress-tested reserve levels vs. regulatory minimums
+
+e = Pro-Cyclicality Management: Smoothing techniques for volatile provisions
+
+2.6.2 Custom Scenario Analysis
+
+RMS-ST-003: Bespoke Scenario Development
+
+e Housing Market Stress: Regional and national house price corrections
+e Interest Rate Shocks: Non-parallel shifts and volatility scenarios
+
+e Credit Event Simulation: Recession, pandemic, and recovery scenarios
+e Operational Risk Events: Large loss events and business disruption
+
+RMS-ST-004: Scenario Impact Assessment
+
+e Financial Impact: P&L, balance sheet, and capital effects
+
+e Strategic Implications: Business model and product mix adjustments
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_9.png ---
+e Risk Appetite: Stress testing against risk tolerance limits
+
+e Action Planning: Management actions under stress scenarios
+
+3. Data Management and Model Governance
+
+3.1 Data Quality and Lineage
+
+RMS-DM-001: Data Quality Framework
+
+e Data Validation Rules: Comprehensive data quality checks at ingestion
+e Data Lineage Tracking: Complete audit trail from source to model output
+e Data Reconciliation: Regular reconciliation between systems and models
+
+e Exception Reporting: Daily data quality exception reports and resolution
+
+3.2 Model Risk Management
+
+RMS-MG-001: Model Governance Framework
+
+e Model Development: Standard model development and documentation practices
+e Model Validation: Independent validation of all models
+e Model Monitoring: Ongoing performance monitoring and early warning systems
+
+e Model Change Management: Formal approval process for model changes
+4. Reporting and Visualization
+4.1 Executive Dashboards
+
+RMS-RP-001: Risk Management Dashboard
+
+e Portfolio Risk Summary: High-level risk metrics and trends
+e Early Warning Indicators: Metrics approaching risk tolerance limits
+e Regulatory Metrics: Key regulatory ratios and compliance status
+
+e Exception Reports: Significant risk events and limit breaches
+
+4.2 Analytical Reports
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_10.png ---
+RMS-RP-002: Detailed Risk Analytics
+
+e Credit Risk Reports: Detailed PD, LGD, EL analysis by segment
+e Interest Rate Risk: Duration, convexity, and sensitivity analysis
+e Concentration Reports: Geographic, vintage, and product concentration
+
+e Stress Testing Results: Comprehensive stress testing impact analysis
+
+5. Technology Architecture
+
+5.1 System Integration
+e Real-Time Processing: Stream processing for real-time risk metrics
+e Batch Processing: Nightly batch jobs for comprehensive analytics
+e API Integration: RESTful APIs for external system integration
+
+e Cloud Architecture: Scalable cloud-based infrastructure
+
+5.2 Performance Requirements
+e Response Time: Sub-5-second response for standard risk queries
+e Calculation Speed: Complete portfolio risk calculation within 4 hours
+e Concurrency: Support for 500+ concurrent analytical users
+
+e Data Volume: Handle portfolios up to 10 million loans
+
+6. Compliance and Audit
+
+6.1 Regulatory Reporting
+e Call Reports: Automated generation of regulatory call report data
+e Stress Testing: DFAST and CCAR submission preparation
+e Basel III: Risk-weighted asset calculation and capital adequacy ratios
+
+e  CECL: Quarterly CECL provision calculation and documentation
+
+6.2 Audit and Documentation
+
+e Model Documentation: Comprehensive model development and validation documentation
+
+
+--- Page: C:\Users\LDNA40063\Desktop\pdf_image_details\page_11.png ---
+e Process Documentation: Detailed process flows and control procedures
+e Audit Trail: Complete audit trail for all risk calculations and decisions
+
+e Regulatory Examination: Examination readiness and documentation packages
